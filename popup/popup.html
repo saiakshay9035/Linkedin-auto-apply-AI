@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoApply AI</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <span class="robot">🤖</span>
+                <h1>AutoApply AI</h1>
+            </div>
+            <div class="status" id="status">
+                <span class="status-dot offline"></span>
+                <span>Ready</span>
+            </div>
+        </div>
+
+        <!-- Resume Upload Section -->
+        <div class="section" id="uploadSection">
+            <h2>📄 Upload Resume</h2>
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="resumeInput" accept=".pdf" style="display: none;">
+                <div class="upload-content">
+                    <span class="upload-icon">📎</span>
+                    <p>Click to upload your resume (PDF)</p>
+                    <small>AI will analyze and match to jobs</small>
+                </div>
+            </div>
+            <div id="resumeInfo" class="resume-info" style="display: none;">
+                <div class="resume-details">
+                    <h3 id="resumeName"></h3>
+                    <p id="resumeTitle"></p>
+                    <div class="skills" id="resumeSkills"></div>
+                </div>
+                <button id="changeResume" class="btn-secondary">Change Resume</button>
+            </div>
+        </div>
+
+        <!-- Job Analysis Section -->
+        <div class="section" id="analysisSection" style="display: none;">
+            <h2>🎯 Job Analysis</h2>
+            <div class="job-info" id="jobInfo">
+                <h3 id="jobTitle">Loading...</h3>
+                <p id="jobCompany"></p>
+                <div class="match-score">
+                    <div class="score-circle" id="scoreCircle">
+                        <span id="scoreText">-</span>
+                    </div>
+                    <div class="score-details">
+                        <p>Match Score</p>
+                        <small id="scoreReason">Analyzing...</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cover-letter" id="coverLetterSection" style="display: none;">
+                <h4>📝 Generated Cover Letter</h4>
+                <div class="letter-preview" id="coverLetterText"></div>
+                <button id="editLetter" class="btn-secondary">Edit Letter</button>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions" id="actionButtons" style="display: none;">
+            <button id="analyzeBtn" class="btn-primary">
+                <span class="btn-icon">🔍</span>
+                Analyze This Job
+            </button>
+            <button id="applyBtn" class="btn-success" style="display: none;">
+                <span class="btn-icon">🚀</span>
+                Apply Now
+            </button>
+            <button id="skipBtn" class="btn-secondary" style="display: none;">
+                Skip This Job
+            </button>
+        </div>
+
+        <!-- Batch Apply Section -->
+        <div class="section" id="batchSection" style="display: none;">
+            <h2>⚡ Batch Apply</h2>
+            <div class="batch-controls">
+                <div class="batch-settings">
+                    <label>
+                        <input type="checkbox" id="autoApply" checked>
+                        Auto-apply to high matches (80%+)
+                    </label>
+                    <label>
+                        <input type="checkbox" id="customizeLetters" checked>
+                        Customize cover letters
+                    </label>
+                </div>
+                <button id="startBatchBtn" class="btn-primary">
+                    <span class="btn-icon">⚡</span>
+                    Start Batch Apply
+                </button>
+            </div>
+            <div class="batch-progress" id="batchProgress" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p id="progressText">Processing jobs...</p>
+                <div class="batch-stats" id="batchStats"></div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="section" id="statsSection" style="display: none;">
+            <h2>📊 Today's Stats</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" id="appliedCount">0</span>
+                    <span class="stat-label">Applied</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="matchedCount">0</span>
+                    <span class="stat-label">Matched</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="avgScore">0%</span>
+                    <span class="stat-label">Avg Score</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <button id="settingsBtn" class="btn-link">⚙️ Settings</button>
+            <button id="helpBtn" class="btn-link">❓ Help</button>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
